@@ -1,0 +1,149 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --font-sans: "Plus Jakarta Sans", "Noto Sans Malayalam", "Noto Sans Arabic", "Noto Sans Devanagari", "Noto Sans Tamil", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --dv-canvas: #f4f6f5;
+    --dv-surface: #ffffff;
+    --dv-surface-elevated: #eaeeec;
+    --dv-border: rgba(14, 17, 16, 0.09);
+    --dv-accent: #0b9b67;
+    --dv-accent-bright: #10e89a;
+    --dv-accent-ink: #07140f;
+    --dv-accent-b: #d97706;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --dv-canvas: #0e1110;
+    --dv-surface: #141917;
+    --dv-surface-elevated: #1c2220;
+    --dv-border: rgba(242, 247, 245, 0.08);
+    --dv-accent: #10e89a;
+    --dv-accent-bright: #10e89a;
+    --dv-accent-ink: #07140f;
+    --dv-accent-b: #f5a524;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    background-color: var(--dv-canvas);
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--dv-accent);
+    outline-offset: 2px;
+  }
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Compositor-only waveform bars for compact indicators and hero acoustic visualizer */
+@keyframes dv-wave-bar {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes dv-eq-breathe {
+  0%, 100% {
+    transform: scaleY(0.45);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(0.75);
+    opacity: 0.85;
+  }
+}
+
+.animate-wave-1 {
+  animation: dv-wave-bar 0.72s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  transform-origin: center;
+}
+
+.animate-wave-2 {
+  animation: dv-wave-bar 0.72s cubic-bezier(0.4, 0, 0.2, 1) 0.14s infinite;
+  transform-origin: center;
+}
+
+.animate-wave-3 {
+  animation: dv-wave-bar 0.72s cubic-bezier(0.4, 0, 0.2, 1) 0.28s infinite;
+  transform-origin: center;
+}
+
+.animate-wave-4 {
+  animation: dv-wave-bar 0.72s cubic-bezier(0.4, 0, 0.2, 1) 0.42s infinite;
+  transform-origin: center;
+}
+
+@keyframes dv-pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.48;
+  }
+  100% {
+    transform: scale(1.34);
+    opacity: 0;
+  }
+}
+
+.animate-mic-ring {
+  animation: dv-pulse-ring 1.35s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

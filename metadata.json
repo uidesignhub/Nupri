@@ -1,0 +1,6 @@
+{
+  "name": "Duovoice",
+  "description": "Real-time two-way face-to-face voice translator with 180-degree split screen, push-to-talk barge-in, and streaming STT-Translation-TTS architecture.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
